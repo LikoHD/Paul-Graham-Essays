@@ -202,10 +202,10 @@ def create_cover_image():
     # Cover dimensions (standard EPUB ratio)
     width, height = 1600, 2400
 
-    # Colors
-    bg_color = (26, 26, 26)  # Dark gray #1a1a1a
-    text_color = (255, 255, 255)  # White
-    accent_color = (200, 200, 200)  # Light gray for subtitle
+    # Colors - light gray theme
+    bg_color = (212, 212, 212)  # Light gray background
+    text_color = (40, 40, 40)  # Dark gray for main text
+    accent_color = (80, 80, 80)  # Medium gray for subtitle
 
     # Create image
     img = Image.new('RGB', (width, height), bg_color)
@@ -213,20 +213,20 @@ def create_cover_image():
 
     # Try to use system fonts, fallback to default
     try:
-        # macOS system fonts
-        title_font = ImageFont.truetype('/System/Library/Fonts/PingFang.ttc', 120)
-        author_font = ImageFont.truetype('/System/Library/Fonts/PingFang.ttc', 60)
-        en_font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 80)
+        # macOS system fonts - larger sizes
+        title_font = ImageFont.truetype('/System/Library/Fonts/PingFang.ttc', 160)
+        subtitle_font = ImageFont.truetype('/System/Library/Fonts/PingFang.ttc', 75)
+        en_font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 100)
     except (OSError, IOError):
         try:
             # Alternative paths
-            title_font = ImageFont.truetype('/System/Library/Fonts/STHeiti Light.ttc', 120)
-            author_font = ImageFont.truetype('/System/Library/Fonts/STHeiti Light.ttc', 60)
-            en_font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 80)
+            title_font = ImageFont.truetype('/System/Library/Fonts/STHeiti Light.ttc', 160)
+            subtitle_font = ImageFont.truetype('/System/Library/Fonts/STHeiti Light.ttc', 75)
+            en_font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 100)
         except (OSError, IOError):
             # Fallback to default font
             title_font = ImageFont.load_default()
-            author_font = ImageFont.load_default()
+            subtitle_font = ImageFont.load_default()
             en_font = ImageFont.load_default()
 
     # Load and add author photo
@@ -234,8 +234,8 @@ def create_cover_image():
     if os.path.exists(photo_path):
         try:
             photo = Image.open(photo_path)
-            # Resize photo to fit nicely on cover
-            photo_size = 400
+            # Resize photo to fit nicely on cover - larger size
+            photo_size = 800
             photo = photo.resize((photo_size, photo_size), Image.Resampling.LANCZOS)
 
             # Create circular mask
@@ -249,44 +249,44 @@ def create_cover_image():
 
             # Paste photo on cover (centered, in upper area)
             photo_x = (width - photo_size) // 2
-            photo_y = 300
+            photo_y = 200
             img.paste(photo_circular, (photo_x, photo_y))
 
             # Draw circle border
             draw.ellipse(
-                (photo_x - 2, photo_y - 2, photo_x + photo_size + 2, photo_y + photo_size + 2),
-                outline=accent_color, width=3
+                (photo_x - 3, photo_y - 3, photo_x + photo_size + 3, photo_y + photo_size + 3),
+                outline=accent_color, width=4
             )
         except Exception as e:
             print(f"Warning: Could not load author photo: {e}")
 
-    # Draw "Paul Graham" in English (moved down for photo)
+    # Draw "Paul Graham" in English (moved down for larger photo)
     en_name = "Paul Graham"
     en_bbox = draw.textbbox((0, 0), en_name, font=en_font)
     en_width = en_bbox[2] - en_bbox[0]
-    draw.text(((width - en_width) // 2, 780), en_name, fill=text_color, font=en_font)
+    draw.text(((width - en_width) // 2, 1080), en_name, fill=text_color, font=en_font)
 
-    # Draw Chinese title
+    # Draw Chinese title - larger
     zh_title = "创业与思考"
     zh_bbox = draw.textbbox((0, 0), zh_title, font=title_font)
     zh_width = zh_bbox[2] - zh_bbox[0]
-    draw.text(((width - zh_width) // 2, 950), zh_title, fill=text_color, font=title_font)
+    draw.text(((width - zh_width) // 2, 1260), zh_title, fill=text_color, font=title_font)
 
-    # Draw subtitle
-    subtitle = "Essays on Startups, Technology, and Life"
-    sub_bbox = draw.textbbox((0, 0), subtitle, font=author_font)
+    # Draw subtitle - larger
+    subtitle = "Startups, Technology, and Life"
+    sub_bbox = draw.textbbox((0, 0), subtitle, font=subtitle_font)
     sub_width = sub_bbox[2] - sub_bbox[0]
-    draw.text(((width - sub_width) // 2, 1150), subtitle, fill=accent_color, font=author_font)
+    draw.text(((width - sub_width) // 2, 1500), subtitle, fill=accent_color, font=subtitle_font)
 
     # Draw decorative line
-    line_y = 1280
-    draw.line([(400, line_y), (1200, line_y)], fill=accent_color, width=2)
+    line_y = 1660
+    draw.line([(350, line_y), (1250, line_y)], fill=accent_color, width=2)
 
     # Draw author at bottom
     author_text = "Paul Graham"
-    author_bbox = draw.textbbox((0, 0), author_text, font=author_font)
+    author_bbox = draw.textbbox((0, 0), author_text, font=subtitle_font)
     author_width = author_bbox[2] - author_bbox[0]
-    draw.text(((width - author_width) // 2, 2100), author_text, fill=accent_color, font=author_font)
+    draw.text(((width - author_width) // 2, 2080), author_text, fill=accent_color, font=subtitle_font)
 
     # Convert to bytes
     img_bytes = io.BytesIO()

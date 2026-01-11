@@ -45,6 +45,35 @@ API_KEY = "your-api-key-here"
 ```
 
 ### 3. 运行程序
+可以在终端运行以下命令，让翻译在后台运行：
+
+  cd "/Users/bytedance/untitled folder/pg-essays" && nohup /Users/bytedance/.pyenv/versions/3.11.13/bin/python translator.py > translate.log 2>&1 &
+
+  这样翻译会在后台运行，日志输出到 translate.log。你可以用以下命令查看进度：
+
+  # 实时查看进度
+  tail -f "/Users/bytedance/untitled folder/pg-essays/translate.log"
+
+  # 查看已翻译的文章数
+  ls "/Users/bytedance/untitled folder/pg-essays/translated/" | wc -l
+
+  # 查看最新翻译的文章
+  ls -lt "/Users/bytedance/untitled folder/pg-essays/translated/" | head -5
+
+  翻译完成后，继续运行 EPUB 生成：
+
+  cd "/Users/bytedance/untitled folder/pg-essays" && /Users/bytedance/.pyenv/versions/3.11.13/bin/python epub_builder.py
+
+
+
+  # 查找翻译进程
+  ps aux | grep "translator.py" | grep -v grep
+
+  # 终止进程（替换 PID 为上面查到的进程号）
+  kill PID
+
+  # 或者一条命令直接终止
+  pkill -f "translator.py"
 
 在项目根目录下运行：
 

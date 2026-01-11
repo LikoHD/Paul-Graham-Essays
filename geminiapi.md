@@ -5,7 +5,7 @@ import json
 response = requests.post(
   url="https://openrouter.ai/api/v1/chat/completions",
   headers={
-    "Authorization": "Bearer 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",
+    "Authorization": "Bearer sk-or-",
     "Content-Type": "application/json",
   },
   data=json.dumps({
@@ -76,4 +76,4 @@ response2 = requests.post(
   kill PID
 
   # 或者一条命令直接终止
-    pkill -f "translator.py"
+  pkill -f "translator.py"
