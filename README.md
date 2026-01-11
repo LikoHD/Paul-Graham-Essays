@@ -37,11 +37,14 @@ pip install -r pg-essays/requirements.txt
 
 ### 2. 配置 API
 
-打开 `pg-essays/config.py`，修改 `API_KEY` 和 `API_URL`。默认配置使用的是 OpenRouter 的 Gemini 模型。
+本需使用 `.env` 文件来管理 API 密钥。
 
-```python
-# pg-essays/config.py
-API_KEY = "your-api-key-here"
+1. 在 `pg-essays` 目录下创建一个 `.env` 文件 (可以使用 `.env.example` 作为模板)。
+2. 在 `.env` 文件中设置 `OPENROUTER_API_KEY`。
+
+```bash
+# pg-essays/.env
+OPENROUTER_API_KEY=your_api_key_here
 ```
 
 ### 3. 运行程序

@@ -2,9 +2,19 @@
 Paul Graham Essays Scraper - Configuration
 """
 
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
 # API Configuration
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
-API_KEY = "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"
+API_KEY = os.getenv("OPENROUTER_API_KEY")
+
+if not API_KEY:
+    print("Warning: OPENROUTER_API_KEY not found in environment variables or .env file.")
+
 MODEL = "google/gemini-3-flash-preview"
 
 # Scraper Configuration
