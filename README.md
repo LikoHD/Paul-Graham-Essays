@@ -1,6 +1,10 @@
 # Paul Graham Essays Scraper & Translator
 
 这是一个用于抓取 Paul Graham 博客文章，利用 LLM (Gemini) 进行中英对照翻译，并生成 EPUB 电子书的工具。
+<img width="386" height="540" alt="image" src="https://github.com/user-attachments/assets/52401f62-efe6-4b0c-9bd0-d21c720f4b86" />
+
+<img width="2048" height="1536" alt="image" src="https://github.com/user-attachments/assets/e2290bab-1abc-47ee-b169-f89a36ec13ff" />
+
 
 ## 功能特点
 
