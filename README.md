@@ -1,0 +1,77 @@
+# Paul Graham Essays Scraper & Translator
+
+这是一个用于抓取 Paul Graham 博客文章，利用 LLM (Gemini) 进行中英对照翻译，并生成 EPUB 电子书的工具。
+
+## 功能特点
+
+- **自动抓取**: 从 Paul Graham 官网抓取所有文章。
+- **智能翻译**: 使用 Gemini API (通过 OpenRouter) 进行高质量的中英对照翻译。
+- **双语对照**: 生成的 Markdown 文件保留英文原文和中文译文。
+- **EPUB 生成**: 将所有翻译好的文章打包成精美的 EPUB 电子书。
+- **断点续传**: 支持抓取和翻译过程的进度保存与恢复。
+
+## 目录结构
+
+```
+pg-essays/
+├── articles/       # 抓取的原文 Markdown 文件
+├── translated/     # 翻译后的双语 Markdown 文件
+├── output/         # 生成的 EPUB 电子书
+├── config.py       # 配置文件 (API Key 等)
+├── main.py         # 主程序入口
+├── scraper.py      # 爬虫模块
+├── translator.py   # 翻译模块
+├── epub_builder.py # EPUB 生成模块
+└── requirements.txt # 依赖列表
+```
+
+## 快速开始
+
+### 1. 安装依赖
+
+确保已安装 Python 3.8+，然后在项目根目录下运行：
+
+```bash
+pip install -r pg-essays/requirements.txt
+```
+
+### 2. 配置 API
+
+打开 `pg-essays/config.py`，修改 `API_KEY` 和 `API_URL`。默认配置使用的是 OpenRouter 的 Gemini 模型。
+
+```python
+# pg-essays/config.py
+API_KEY = "your-api-key-here"
+```
+
+### 3. 运行程序
+
+在项目根目录下运行：
+
+```bash
+# 运行完整流程 (抓取 -> 翻译 -> 生成 EPUB)
+python pg-essays/main.py
+
+# 仅抓取
+python pg-essays/main.py scrape
+
+# 仅翻译 (需要先抓取)
+python pg-essays/main.py translate
+
+# 仅生成 EPUB (需要先翻译)
+python pg-essays/main.py build
+```
+
+## 注意事项
+
+- 翻译过程可能较慢，取决于 API 的速率限制。
+- 如果遇到中断，直接重新运行命令即可，程序会自动跳过已完成的部分。
+- 使用 `--fresh` 参数可以强制重新开始（**慎用**，会清除所有进度）。
+
+```bash
+python pg-essays/main.py --fresh
+```
+
+## License
+
+MIT
